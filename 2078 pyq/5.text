@@ -1,0 +1,18 @@
+In the HTML I provided, there are three meta tags:
+
+<meta charset="UTF-8">
+Specifies the character encoding of the page.
+Ensures that special characters (like ñ, é, or ✓) display correctly.
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+Makes the page responsive for mobile devices.
+width=device-width sets the page width to the device’s screen width.
+initial-scale=1.0 sets the initial zoom level.
+
+    <meta name="keywords" content="iost, tu, csit">
+    
+<meta name="description" content="IOST College website link page">
+Adds a description for search engines and SEO.
+Summarizes the page content for browsers and search engines.
+
+✅ These three are the most basic and important meta tags for a page.

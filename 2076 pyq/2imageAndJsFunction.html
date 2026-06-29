@@ -1,0 +1,114 @@
+<!--2. How can you create objects in Javascript?
+  Create a HTML page containing a division with image and its description in paragraph.
+   Write a javascript function to change the value of description in the paragraph during
+    onmouseover and mouseout event on the image. -->
+
+    
+<!-- this what i have written  -->
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+    </head>
+    <body>
+        <div>
+<img 
+    src="image.jpg"
+    alt="Sample Image"
+    width="300"
+    height="200"
+    title="This is an image"
+>
+            <img id="image"
+            src="https://www.freecodecamp.org/news/content/images/2024/05/cover-img.jpg" 
+            alt=""
+            width="300" 
+            height="200" 
+            onmouseover="changeText()"
+            onmouseout = "resetText()" 
+            >
+            <p id="desc">Hover over the image to see description</p>
+        </div>
+
+        <script>
+            let image = document.getElementById("image");
+            let p = document.getElementById("desc");
+
+            function changeText(){
+                p.innerHTML ="Mouse is over the image.";
+                // console.log("mouseover world");
+            }
+
+            function resetText(){
+                // console.log("mouseout working");
+                p.innerHTML ="Mouse moved out from the image.";
+            }
+            // image.addEventListener("mouseover", ()=>{
+            //     console.log("onmouse is working");
+            // })
+        </script>
+
+        <!-- creating objects  -->
+         <script>
+            // 1 using object literal (common method);
+            let student = {
+                name: "Nabin",
+                age: 25, 
+                display: function(){
+
+                    return this.name + " is "+ this.age + " years old ";
+                }
+            };
+
+            console.log("using object literal (common method)");
+            console.log(student.display());
+            console.log(student["display"]()); //both can work
+            // console.log(student)
+
+            // 2.using new Object()
+            {
+                let student = new Object();
+                student.name = "Nabin";
+                student.age = 25;
+                console.log("using new Object");
+                console.log(student); //can do student.name or student["name"]
+
+                // this is also possible for creating function
+                // students.display = function(){
+                //     console.log(this.name);
+                // }
+            }
+
+            // 2. using constructor function 
+            {
+                function Student(name, age){//this is also a constructor function in javascript
+                    this.name = name;
+                    this.age = age;
+                }
+
+                let s1 = new Student("Nabin", 25);
+                console.log("using constructor function ");
+                console.log(s1);
+            }
+
+            {
+                // extra about class and object 
+                class Student{
+                    constructor(name, age){
+                        this.name = name;
+                        this.age = age;
+                    }
+                    display(){
+                        console.log("using class and object");
+                        return `${this.name} is ${this.age} years old`;
+                    }
+                }
+
+                let s1 = new Student("Nabin", 25);
+                console.log(s1.display());
+            }
+         </script>
+    </body>
+    </html>

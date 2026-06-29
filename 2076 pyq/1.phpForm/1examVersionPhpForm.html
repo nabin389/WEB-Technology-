@@ -1,0 +1,37 @@
+<!-- Create web form for book search catalog. The form should contain a dropdown defining search type,
+  a text box for search keyword, a radio button for download type true or false, 
+  now write PHP script to store data from the form into database table and also retrive the results from stored table in a new page. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Search Catalog</title>
+</head>
+<body>
+  <h2>Book Search Form</h2>
+  <form action="1examsave.php" method="post">
+
+    Search Type:
+    <select name="searchType">
+      <option value="Title">Title</option>
+      <option value="Author">Author</option>
+      <option value="Publisher">Publisher</option>
+    </select>
+    <br><br>
+
+    Keyword:<!-- required -->
+    <input type="text" name="keyword" placeholder = "Enter keyword">
+    <br><br>
+
+    Download:
+    <input type="radio" name="download" value="True">True 
+    <input type="radio" name="download" value="False">False
+    <br><br>
+
+    <input type="submit" name="submit" value="Submit">
+  </form>
+  
+</body>
+</html>
+  

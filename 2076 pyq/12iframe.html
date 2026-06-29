@@ -1,0 +1,29 @@
+<!-- Why inline frames are used? 
+ Create a HTML page containing iframe within a paragraph. 
+ The iframe have source to http://www.tuiost.edu.np and its
+  height and width are 200px and 400px respectively. -->
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>frame</title>
+  </head>
+  <body>
+    <!-- this is for question -->
+     <h2>Iframe Example</h2>
+     <p>This is embedded website:
+      <!-- px also accepted  -->
+     <iframe src="http://www.tuiost.edu.np"
+      width="400px"
+       height="200px"
+       title="Frame">
+    </iframe>
+     </p>
+    <!-- this is my practice  -->
+    <!-- or can give direcly link on scr without using name = "myFrame" -->
+    <iframe src="" height="200px"  width="400px" name="myFrame"></iframe><br><br>
+    <a href="http://www.tuiost.edu.np" target="myFrame">Click here</a>
+    
+  </body>
+  </html>

@@ -1,0 +1,14 @@
+//             You can use this regular expression:
+
+// ^[A-Za-z].*#$
+// Explanation
+
+// ^ → Start of the string
+
+// [A-Za-z] → First character must be a letter (A–Z or a–z)
+
+// .* → Any characters in between (0 or more)
+
+// # → Password must end with #
+
+// $ → End of the string

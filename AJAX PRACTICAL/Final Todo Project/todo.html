@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        width: 100%;
+        height: 100%;
+        /* align-items: center; */
+        /* align-items: center; */
+        justify-content: center;
+        background-color: dodgerblue;
+      }
+      .container {
+        position: relative;
+        top: 100px;
+        background: #ffffff;
+        padding: 20px;
+        border: 2px solid gray;
+        box-shadow: 4px 4px 10px gray;
+        text-shadow: 3px 4px 5px rgb(17, 16, 16);
+        border-radius: 7px;
+      }
+
+      .container h2 {
+        text-align: center;
+        border: 2px solid gray;
+        margin: 5px 0;
+        padding: 7px 0;
+      }
+
+      #todoInput {
+        width: 75%;
+        padding: 7px 0;
+        border: 2px solid gray;
+        border-radius: 7px;
+        text-align: center;
+        font-size: 20px;
+      }
+      /* #todoInput:focus{
+        border-color: greenyellow;
+      } */
+      #addBtn {
+        width: 20%;
+        padding: 7px 0;
+        border-radius: 7px;
+        background-color: rgb(75, 138, 7);
+        cursor: pointer;
+      }
+      #addBtn:hover {
+        background-color: rgb(80, 127, 9);
+        transform: scale(1.02);
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+        /* margin-top: 20px; */
+      }
+      li {
+        /* padding: 10px 0px; */
+        margin-bottom: 10px;
+      }
+      li:hover {
+        background-color: rgb(195, 197, 197);
+      }
+      li input[type="text"] {
+        background-color: transparent;
+        /* text-align: center; */
+        font-size: 15px;
+      }
+
+      /* from here  */
+      li .editBtn {
+        background: #ff9800;
+        color: white;
+      }
+
+      li .editBtn:hover {
+        transform: scale(1.05);
+      }
+
+      li .deleteBtn {
+        background: #f44336;
+        color: white;
+      }
+
+      li .deleteBtn:hover {
+        transform: scale(1.05);
+      }
+
+      li input[type="checkbox"] {
+        cursor: pointer;
+        accent-color: green;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>To Do App</h2>
+      <p id="errorMessage"></p>
+      <input type="text" id="todoInput" placeholder="Enter task" />
+      <button id="addBtn">Add</button>
+      <ul style="list-style: none; padding: 0" id="todoList"></ul>
+    </div>
+
+    <script>
+      let errorMessage = document.getElementById("errorMessage");
+      const todoInput = document.getElementById("todoInput");
+      const addBtn = document.getElementById("addBtn");
+      const todoList = document.getElementById("todoList");
+      displayData();
+
+      addBtn.addEventListener("click", () => {
+        addInput();
+        // console.log("LDFGHHRHGBF222222");
+      });
+      function addInput() {
+        let data = todoInput.value.trim();
+        console.log("adding input");
+        console.log(data);
+
+        const xhr = new XMLHttpRequest();
+
+        xhr.open("POST", "todoPhp.php", true);
+        xhr.setRequestHeader("Content-Type","application/x-www-form-urlencoded",);
+
+        // console.log("before response");
+        xhr.onload = function () {
+          // console.log("inside response");
+          if (this.status == 200) {
+            console.log(this.responseText);
+            // console.log("inside if response");
+            displayData();
+            todoInput.value = "";
+          } else {
+            console.log("error has occured");
+            // console.log("inside else response");
+          }
+        };
+        // console.log("after response");
+
+        xhr.send("data=" + data);
+        // console.log("check111");
+      }
+
+      function displayData() {
+        console.log("LDFGHHRHGBF3333111");
+        // console.log("LDFGHHRHGBF333333333");
+        todoList.innerHTML = "";
+        // console.log(todoList);
+        const xhr = new XMLHttpRequest();
+
+        xhr.open("POST", "todoPhp.php", true);
+        xhr.setRequestHeader(
+          "Content-Type",
+          "application/x-www-form-urlencoded",
+        );
+
+        // xhr.onprogress
+        // xhr.onreadystatechange
+        xhr.onload = function () {
+          if (this.status == 200) {
+            let todo = JSON.parse(this.responseText);
+            console.log(todo);
+
+            todo.forEach((val, idx) => {
+              // console.log(typeof(val.is_completed));
+              const li = document.createElement("li");
+
+              const checkbox = document.createElement("input");
+              checkbox.type = "checkbox";
+              if (val.is_completed == "1") {
+                checkbox.checked = true;
+              } else {
+                checkbox.checked = false;
+              }
+              checkbox.addEventListener("change", () => {
+                // console.log("CHANGED");
+                const xhr = new XMLHttpRequest();
+                xhr.open("POST", "todoPhp.php", true);
+                xhr.setRequestHeader("Content-Type","application/x-www-form-urlencoded",);
+
+                xhr.onload = function () {
+                  console.log(this.responseText);
+                };
+                if (checkbox.checked) {
+                  // console.log("TICK");
+                  xhr.send("id=" + val.id + "&checkboxTick=tick");
+                } else {
+                  // console.log("untick");
+                  // console.log("TICK");
+                  xhr.send("id=" + val.id + "&checkboxTick=untick");
+                }
+              });
+
+              const work = document.createElement("input");
+              work.type = "text";
+              work.value = val.task;
+              work.disabled = true;
+
+              const editBtn = document.createElement("button");
+              editBtn.textContent = "Edit";
+              editBtn.addEventListener("click", () => {
+                // console.log("Hello word");
+                // console.log(val.id);
+                if (editBtn.textContent == "Edit") {
+                  // console.log("Hello word");
+                  work.disabled = false;
+                  work.focus();
+                  editBtn.textContent = "Save";
+                } else {
+                  editBtn.textContent = "Edit";
+                  work.disabled = true;
+                  console.log(work.value);
+                  const xhr = new XMLHttpRequest();
+
+                  xhr.open("POST", "todoPhp.php", true);
+                  xhr.setRequestHeader(
+                    "Content-Type",
+                    "application/x-www-form-urlencoded",
+                  );
+
+                  // xhr.onprogress onprogress
+                  xhr.onreadystatechange = function () {
+                    console.log(this.readyState);
+                  };
+
+                  xhr.onload = function () {
+                    if (this.status == 200) {
+                      console.log("THIS=", this.responseText);
+                    }
+                  };
+
+                  xhr.send("id=" + val.id + "&editedText=" + work.value.trim());
+                }
+              });
+
+              const deleteBtn = document.createElement("button");
+              deleteBtn.textContent = "Delete";
+              deleteBtn.addEventListener("click", () => {
+                const xhr = new XMLHttpRequest();
+
+                xhr.open("POST", "todoPHP.PHP", true);
+                xhr.setRequestHeader(
+                  "Content-Type",
+                  "application/x-www-form-urlencoded",
+                );
+
+                xhr.onload = function () {
+                  if (this.status == 200) {
+                    console.log(this.response);
+                    displayData();
+                  }
+                };
+
+                // xhr.send("id=" + val.id); //for next "&next"
+                xhr.send("id=" + val.id + "&deleteThis=delete"); //for next "&next"
+              });
+
+              li.appendChild(checkbox);
+              li.appendChild(work);
+              li.appendChild(editBtn);
+              li.appendChild(deleteBtn);
+              todoList.appendChild(li);
+            });
+          } else {
+            console.log("error opening");
+          }
+        };
+        xhr.send("fetch");
+      }
+    </script>
+  </body>
+</html>

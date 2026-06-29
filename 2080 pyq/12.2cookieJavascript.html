@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cookie Handling</title>
+</head>
+<body>
+
+<h2>Cookie Handling in JavaScript</h2>
+
+<script>
+
+// Creating cookie
+document.cookie = "user=Nabin";
+
+// Displaying cookie
+document.write("Cookie Value: " + document.cookie);
+
+// Deleting cookie
+document.cookie = "user=; expires=Thu, 01 Jan 1970 00:00:00 UTC";
+
+document.write("<br>Cookie deleted successfully");
+
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+<!-- this is for handling multiple cookie  -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Multiple Cookies Example</title>
+</head>
+<body>
+
+<h2>Cookie Handling (Create, Display, Delete)</h2>
+
+<script>
+
+// Creating multiple cookies
+document.cookie = "user=Nabin";
+document.cookie = "course=CSIT";
+document.cookie = "year=2ndYear";
+
+// Display cookies
+document.write("Before delete: " + document.cookie);
+
+// Deleting cookies (set expiry in past)
+document.cookie = "user=; expires=Thu, 01 Jan 1970 00:00:00 UTC";
+document.cookie = "course=; expires=Thu, 01 Jan 1970 00:00:00 UTC";
+document.cookie = "year=; expires=Thu, 01 Jan 1970 00:00:00 UTC";
+
+document.write("<br>Cookies deleted successfully");
+
+</script>
+
+</body>
+</html>

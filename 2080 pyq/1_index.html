@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+</head>
+<body>
+    <h2>User Registration Form</h2>
+    <form action="" name="myform" onsubmit="return validateForm()">
+
+        Username:
+        <input type="text" name="username"> <br><br>
+
+        Password:
+        <input type="password" name="password"><br><br>
+
+        Country:
+        <select name="country" id="">
+            <option value="">Select Country</option>
+            <option value="Nepal" selected>Nepal</option>
+            <option value="India">India</option>
+            <option value="China">China</option>
+        </select><br><br>
+
+        Gender:
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <br><br>
+
+        <input type="submit" value="Submit">
+    </form>
+    
+
+    <script>
+        function validateForm(){
+            let username = document.myform.username.value;
+            let password = document.myform.password.value
+            let country = document.myform.country.value;
+            let gender = document.myform.gender;
+            console.log(username);
+            console.log(password);
+            console.log(country);
+            console.log(gender);
+
+            if(username == "" || username.length<4){
+                alert("Username is required and must be at least 4 characters long");
+                return false;
+            }
+
+            // password validation 
+            let pattern = /^[A-Za-z].*#$/;
+            if(password == ""){
+                alert("Password is requird");
+                return false;
+            }
+            if(!pattern.test(password)){
+                alert("Password must start with a letter and end with #");
+                return false;
+            }
+
+            // country validation
+            if(country == ""){
+                alert("Please select a country");
+                return false;
+            }
+
+            // gender validation 
+            console.log("control is above gender");
+            if(gender[0].checked == false && gender[1].checked== false){
+                console.log("control is inside gender");
+                alert("Please select gender");
+                return false;
+            }
+            alert("Form submitted successfully");
+
+return true;
+}
+    </script>
+</body>
+</html>
+
+

@@ -1,0 +1,48 @@
+2079
+3
+How database connection is created in PHP? 
+Write a PHP program to create a form and insert values in to the
+ database table. The form should contain at least two input fields.
+
+ 11
+How can you define class and objects in PHP? Write a PHP script to create
+ class and its object.
+
+ 12
+How can you define array in PHP? Write a PHP function to create an array of type 
+integer and print its elements.
+
+
+2080
+3
+Write a server side script in PHP to illustrate inserting and selecting values
+ to and from database table. Create required connection using your own assumptions. done
+
+11 Write a PHP program that includes a function that will take two strings as input 
+ argument and print concatenation of two strings.
+
+12
+How can you handle session in PHP?
+
+
+2081
+3
+Write a PHP program to create a form. Create an insertdb() method to insert
+ the form vlaues into a database table and display() to display the database
+  table value.
+
+  10
+Write a PHP function add that takes two arguments as an input and return their sum.
+
+11
+Define cookie. Write a PHP program to create and retrive a cookie.
+
+2082
+10
+Write a PHP program to demonstrate the concept of inheritance.
+
+11
+Write a PHP program to show insertion of multiple data into a database table.
+
+12
+Create a PHP form with form elements. Write a program to perform form validation. Use your own assumptions for the validation.

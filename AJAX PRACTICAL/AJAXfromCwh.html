@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>AJAX html</h2><br>
+    <button id="fetchBtn">Ftech Data</button> <br>
+    <button id="backupBtn">Backup Data</button>
+    <script>
+        let fetchBtn = document.getElementById("fetchBtn");
+        fetchBtn.addEventListener('click', buttonClickHandler);
+
+        function buttonClickHandler(){
+        console.log("hello world");
+ // 1.Instantinte an xhr objext 
+        const xhr = new XMLHttpRequest();
+        // console.log(xhr);
+
+        // Open the object 
+        //get means to give data 
+        //post means also send data
+// get means we fetch 
+// post means we give data and on the basis of data we want response
+
+// 2. Open the Object
+        xhr.open('GET', 'text.txt', true); //for non blocking we use  true else use false //to make error change file name
+      
+    //   for post 
+        // xhr.open("POST", "todoPhp.php", true);
+        // xhr.setRequestHeader("Content-Type","application/x-www-form-urlencoded",);
+
+
+
+
+
+// 3. what to do on progress (optional)
+        xhr.onprogress = function(){
+            console.log("On progress");
+        }
+
+// this is old function  0-4 
+        xhr.onreadystatechange = function(){
+            console.log("ready state", this.readyState)
+        }
+
+// 4.what to do when response is ready 
+        xhr.onload = function(){
+            // console.log(this.responseText); // if file doesnot then this way to handle
+
+            if(this.status === 200){
+                console.log(this.responseText)
+            }
+            else{
+                console.error("Some error Occured");
+            }
+        }
+
+// 5. send the request
+        xhr.send();
+
+    // all other same and at sending for post 
+    //   xhr.send("id=" + val.id + "&checkboxTick=untick");
+        }
+    </script>
+</body>
+</html>

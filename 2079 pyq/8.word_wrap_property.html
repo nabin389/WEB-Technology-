@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Wrap Example</title>
+    <style>
+        .normal {
+            width: 200px;
+            border: 1px solid black;
+            padding: 5px;
+            word-break: break-all; /* Default behavior */
+        }
+        .break-word {
+            width: 200px;
+            border: 1px solid red;
+            padding: 5px;
+            word-wrap: break-word; /* Long words will wrap */
+        }
+        .word-breaks{
+            width: 100px;
+            height: 75px;
+            border: 2px solid green;
+        }
+    </style>
+</head>
+<body>
+    <h3>Word-wrap: normal</h3>
+    <div class="normal">
+        Thisisaverylongwordthatexceedsthewidthofthedivcontainer.
+    </div>
+
+    <h3>Word-wrap: break-word</h3>
+    <div class="break-word">
+        Thisisaverylongwordthatexceedsthewidthofthedivcontainer.
+
+</body>
+</html>

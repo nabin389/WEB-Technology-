@@ -1,0 +1,30 @@
+<!-- How jQuery id selector can be used to select specific element? Write an example with jQuery
+that will hide a paragraph on clicking a button. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery ID Selector Example</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            // When button with id "hideBtn" is clicked
+            $('#hideBtn').click(function(){
+                // Hide paragraph with id "para1"
+                $('#para1').hide(2000, function(){
+                    document.getElementById("para").innerText = "paragraph is hiding";
+                });
+
+            });
+        });
+    </script>
+</head>
+<body>
+
+    <p id="para1">This is a paragraph that will be hidden when button is clicked.</p>
+    <p id="para"></p>
+    <button id="hideBtn">Hide Paragraph</button>
+
+</body>
+</html>

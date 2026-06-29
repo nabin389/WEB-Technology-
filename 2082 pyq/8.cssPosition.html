@@ -1,0 +1,58 @@
+
+<!--2080  7. How can you define position property for specifying specific positioning of an HTML element?
+  Write internal CSS to illustrate position of an HTML div. -->
+<!-- 8. Create an HTML page containing three paragraphs p1, p2 and p3 with some contents.
+    Write internal 
+   CSS to set the position of p1 to relative, p2 to float and p3 to absolute. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .positoned-div{
+            width: 200px;
+            height: 100px;
+            background-color: lightblue;
+            border: 1px solid blue;
+            /* margin: 20px; never give margin in this type of question of position  */
+        }
+        .static{
+            position: static;
+            background-color: green;
+        }
+        .relative{
+            position: relative;
+            top: 17px;
+            left: 25px;
+        }
+
+        .parent{
+            width: 400px;
+            height: 400px;
+            background: rgb(192, 192, 209);
+            position: relative;
+        }
+        .absolute{
+            position: absolute;
+            top: 10px;
+            left: 25px;
+        }
+
+        .fixed{
+            position: fixed;
+            top: 10px;
+            left: 500px;
+        }
+    </style>
+</head>
+<body>
+    <div class="positoned-div static">Static Position</div>
+    <div class="positoned-div relative">Relative Position</div>
+    <div class="parent">
+        <div class="positoned-div absolute">Absolute Position</div>
+    </div>
+    <div class="positoned-div fixed">Fixed Position</div>
+</body>
+</html>

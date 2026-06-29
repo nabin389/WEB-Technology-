@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>text-overflow Example</title>
+
+  <style>
+    .box {
+      width: 250px;
+      border: 2px solid black;
+      margin: 15px 0;
+      padding: 5px;
+
+      /* Required for text-overflow */
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    /* clip example */
+    .clip {
+      text-overflow: clip;
+    }
+
+    /* ellipsis example */
+    .ellipsis {
+      text-overflow: ellipsis;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <h2>text-overflow: clip</h2>
+  <div class="box clip">
+    This is a very long sentence that will be cut without any dots or indication.
+  </div>
+
+  <h2>text-overflow: ellipsis</h2>
+  <div class="box ellipsis">
+    This is a very long sentence that will be cut and show dots at the end.
+  </div>
+
+
+</body>
+</html>

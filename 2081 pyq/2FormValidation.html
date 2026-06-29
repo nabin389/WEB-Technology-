@@ -1,0 +1,174 @@
+<!-- Create an HTML file containing form with textbox, select and radio button.
+  Now write a javascript function for validating the form elements. 
+  Validate textbox for required, select field should have some value selected and radio button should be checked. -->
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+    <style>
+        .Error{
+            color: red;
+        }
+    </style>
+  </head>
+  <body>
+    <h3>textbox, selectbox ,radio button</h3>
+    <p>textbox for requirded</p>
+    <p>select field should have some vaue selected</p>
+    <p>rado button should be checked</p>
+    <form action="" onsubmit="return validateForm()">
+        Name: <input type="text" id="name">
+        <span id="nameError" class="Error"></span><br>
+
+        Country:<select id="country" name="country">
+            <option value="">Select Country</option>
+            <option value="Nepal">Nepal</option>
+            <option value="India">India</option>
+            <option value="USA">USA</option>
+        </select>
+        <span id="countryError" class="Error"></span><br>
+
+        Gender: <input type="radio" name="gender" id="male">Male <input type="radio" name="gender" id="female">Female 
+        <span id="genderError" class="Error"></span><br>
+
+        <input type="submit" value="Submit Data">
+    </form>
+
+    <script>
+        function validateForm(){
+            let isValid = true;
+
+            const name = document.getElementById("name").value.trim();
+            const nameError = document.getElementById("nameError");
+
+            const country = document.getElementById("country").value.trim();
+            const countryError = document.getElementById("countryError");
+
+            const male = document.getElementById("male");
+            const female = document.getElementById("female");
+            const genderError = document.getElementById("genderError");
+
+            // name validation
+            if(name === ""){
+                nameError.textContent = "Name is required.";
+                // alert("Empty name is not allowed!");
+                isValid = false;
+            }else{
+                nameError.textContent = "";
+            }
+
+
+            if(country === ""){
+                // alert("Please select a country.");
+                countryError.textContent = "Please select a country.";
+                isValid = false;
+            }else{
+                countryError.textContent = "";
+            }
+
+            if(!male.checked && !female.checked){
+                // alert("Please select a gender");
+                genderError.textContent = "Please select a gender.";
+                isValid = false;
+            }else{
+                genderError.textContent = "";
+            }
+
+            // alert("Form Submitted Successfully"); never include this because it is shown always 
+            // return isValid; 
+            // but only for this code so that it doesnot submit 
+            if(isValid){
+                alert("Form Submitted Successfully");
+            }
+            return false;
+        }
+
+    </script>
+    
+  </body>
+  </html>
+
+
+
+<!--   
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+    <style>
+        .error { color: red; }
+    </style>
+</head>
+<body>
+
+<h2>Sample Form with Validation</h2>
+<form id="sampleForm" onsubmit="return validateForm()">
+
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name">
+    <span id="nameError" class="error"></span>
+    <br><br>
+
+    <label for="country">Country:</label>
+    <select id="country" name="country">
+        <option value="">--Select a country--</option>
+        <option value="USA">USA</option>
+        <option value="Canada">Canada</option>
+        <option value="UK">UK</option>
+    </select>
+    <span id="countryError" class="error"></span>
+    <br><br>
+
+    <label>Gender:</label>
+    <input type="radio" id="male" name="gender" value="Male">
+    <label for="male">Male</label>
+    <input type="radio" id="female" name="gender" value="Female">
+    <label for="female">Female</label>
+    <span id="genderError" class="error"></span>
+    <br><br>
+
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+    function validateForm() {
+        let isValid = true;
+
+        const name = document.getElementById("name").value;
+        const nameError = document.getElementById("nameError");
+        if (name.trim() === "") {
+            nameError.textContent = "Name is required.";
+            isValid = false;
+        } else {
+            nameError.textContent = "";
+        }
+
+        const country = document.getElementById("country").value;
+        const countryError = document.getElementById("countryError");
+        if (country === "") {
+            countryError.textContent = "Please select a country.";
+            isValid = false;
+        } else {
+            countryError.textContent = "";
+        }
+
+        const genderMale = document.getElementById("male").checked;
+        const genderFemale = document.getElementById("female").checked;
+        const genderError = document.getElementById("genderError");
+        if (!genderMale && !genderFemale) {
+            genderError.textContent = "Please select a gender.";
+            isValid = false;
+        } else {
+            genderError.textContent = "";
+        }
+
+        return isValid; 
+    }
+</script>
+
+</body>
+</html> -->

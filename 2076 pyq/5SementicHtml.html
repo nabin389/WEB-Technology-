@@ -1,0 +1,51 @@
+<!--5. Create a HTML page with tags header, article and footer. 
+ Insert alink containing mail to info@iost.edu.np in the footer tag. 
+ Set the keywords “iost”, “csit” using Meta tag in the page. -->
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- meta keywords  -->
+    <meta name="keywords" content="iost, csit">
+    <title>IOST Page</title>
+    <style>
+        nav{
+            display: flex;
+            /* gap: 20px; it only work on block element */
+
+            justify-content: space-between;
+            display: inline-block;
+            a{
+            border: 2px solid black;
+            }
+        }
+    </style>
+ </head>
+ <body>
+
+    <!-- header section  -->
+     <header>
+        <h1>Welcome to IOST</h1>
+        <!-- navbar -->
+         <nav>
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">CSIT</a>
+            <a href="#">Contact</a>
+         </nav>
+     </header>
+
+     <!-- article section  -->
+     <article>
+        <h2>About CSIT</h2>
+        <p>This is a simple article section describint CSIT program</p>
+     </article>
+
+     <!-- footer section  -->
+      <footer>
+        <p>Contact Us: <a href="mailto:info@iost.edu.np">info@iost.edu.np</a></p>
+        <!-- <p>Contact Us: <a href="https://infoAiost.edu.np">infoAiost.edu.np</a></p> -->
+      </footer>  
+ </body>
+ </html>

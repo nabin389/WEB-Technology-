@@ -1,0 +1,51 @@
+<!--3 How positioning of HTML elements can be done using CSS?
+  Create a HTML page with a div with some content and two paragraph with
+   some contents having id p1 and p2. Write external CSS for the div tag having
+    fixed position with border style solid and width 2px. the p1 should have relative
+     position. The font type of p1 should be Arial and color should be red. The p2 have
+      absolute position with top 0px and left 200px. -->
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- <link rel="stylesheet" href="style.css"> -->
+     <!-- but form simplicity using internam css  -->
+      <style>
+         div{
+            position: fixed;
+            border: 2px solid black;/* these is also possible insted of seperate like below  */
+            border-style: solid;
+            border-width: 2px;
+            /* these below are extra  */
+            color: red;
+            top: 50px;
+            left: 50px;
+            padding: 10px;
+            background-color: lightgray;
+         }
+         #p1{
+            position: relative;
+            font-family: Arial;
+
+         }
+         #p2{
+            position: absolute;
+            top: 0px;
+            left: 200px;
+
+         }
+      </style>
+ </head>
+ <body>
+   <h2>Positioning using CSS</h2>
+   <div>
+      This is a fixed positioned div
+   </div>
+
+   <p id="p1">This is paragraph 1 (relative position) </p>
+   <p id="p2">This is paragraph 2 (absolute position)</p>
+    
+ </body>
+ </html>

@@ -1,0 +1,71 @@
+<!-- Write HTML script to create HTML form and perform validation 
+ using javascript. Validate for username to be empty, 
+ password should be of length at least 5,
+ and the check box should be checked. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+</head>
+<body>
+    <h2>Form Validation</h2>
+    <form action="" id="myForm" onsubmit="return validateData()">
+        <label for="username">Username:</label>
+        <input type="text" id="username" placeholder="enter name"><br><br>
+        <label for="password">Password:</label>
+        <input type="password" id="password" placeholder="enter password"><br>
+
+        <input type="checkbox" id="check">
+        <label for="check">I Agree </label><br><br>
+
+        <input type="submit" value="Submit">
+    </form>
+    <script>
+        // function validate(){
+        //     console.log("this is hello world ");
+        //     return false;
+        // }
+        function validateData(){
+            // let returnVal = true;
+            console.log("Hello world");
+            var username = document.getElementById("username").value.trim();
+            var password = document.getElementById("password").value.trim();
+            let check = document.getElementById("check").checked;
+
+            if(username === ""){
+                alert("Username cannot be empty");
+                // returnVal = false;
+                return false;
+            }
+            // console.log(username);
+
+            if(password.length<5){
+                alert("Password length should be at least five");
+                // returnVal = false;
+                return false;
+            }
+            // console.log(password);
+
+
+            if(!check){
+                alert("Please check the checkbox");
+                return false;
+            }
+            alert("Form submitted successfully");
+            return true;
+            // return false;
+            // if(checkbox.checked === false){
+            //     alert("Checkox should be checked");
+            //     returnVal = false;
+                
+            // }
+            // console.log(checkbox.checked?"true":"false");
+            // return returnVal;
+
+
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!-- 8.Discuss about different json datatypes  -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JSON Data Types</title>
+  </head>
+  <body>
+    <h1>JSON Data Types</h1>
+    <h2>
+      string: ["name": "Nabin"],<br />
+      number: ["age": 25, "price": 99.99],<br />
+      boolean:["isStudent": true],<br />
+      null:["middleName": null],<br />
+      object:["student": { "name": "Nabin", "age": 25 }],<br />
+      array:["subjects": ["Math", "Science", "English"]]
+    </h2>
+    <p id="display"></p>
+    <!-- below all for practice  -->
+    <p id="demo"></p>
+    <p id="test"></p>
+
+    for exam ready
+    <script>
+        // note we must use backticks if it is in multiple lines, in single ling single quotation can work outsidwe this{}
+        // note for name.value only possible{like std.name or std["name"]} in js object not in json
+        // json.stringify(name of normal obj) is for obj to json 
+        // JSON.parse(name of json obj) is for json to obj  
+        let txt = '{"name":"Nabin", "age":24}';
+        let std = JSON.parse(txt);//convert json to obj
+        console.log(std);
+
+        document.getElementById("display").innerHTML = 
+        "Name: "+ std["name"] + "<br>" + 
+        "Age:" + std.age + "<br>";
+
+        let obj = JSON.stringify(std);//convert obj to json
+        console.log(obj);
+
+    </script>//this is best example of json
+
+
+ <!-- these all are extra  -->
+    <script>
+        let text = `{
+            "name": "Nabin",
+            "age": 25,
+            "isStudent": true,
+            "middleName": null,
+            "address": {
+                "city": "Bhairahawa",
+                "country": "Nepal"
+            },
+            "subjects":["WEB","Cryptography","Simulation"]
+        }`;
+
+        // console.log(text);
+        let student = JSON.parse(text);
+        // console.log(student);
+        for(val in student){
+            console.log(student[val]);
+        }
+        document.getElementById("demo").innerHTML = 
+        "Name: "+ student.name+ "<br>" +
+        "Age: "+ student.age+ "<br>" +
+        "City: "+ student.address.city+ "<br>" +
+        "Subject: "+ student.subjects+ "<br>" ;
+
+        // displaying using forin loop 
+        let test = document.getElementById("test")
+        for(let key in student){
+            test.innerHTML += `${key}: ${student[key]}<br>`;
+            // console.log(student[key]);
+
+        }
+    </script>
+
+  
+
+<!-- 
+<script>
+    let texst = '{"name":"Nabin", "age":25}';
+    console.log(text);
+    console.log(text.name);
+
+    let obj = JSON.parse(text);
+    console.log(obj);
+    console.log(obj.name);
+</script> -->
+  </body>
+</html>

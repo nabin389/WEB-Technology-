@@ -1,0 +1,47 @@
+<!-- What are HTML keyboard events? 
+ Write a script to display a message “Hello world” on keypress event. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <input id="key" type="text" onkeypress="display()">
+    <script>
+        function display(){
+            alert("Hello world");
+        }
+
+        // extra 
+        // let key = document.getElementById("key");
+        // key.addEventListener("keyup",()=>{
+        //     alert("Key up!");
+        // })
+        // key.addEventListener("keydown",()=>{
+        //     alert("Key down!");
+        // })
+    </script>
+
+
+
+
+
+
+
+
+
+    <!-- this is not best  -->
+    <!-- <h1>Keyborad events in html</h1> -->
+    <!-- <script>
+        document.onkeypress = function(){
+            console.log("this is i think direct event listner ");
+        }
+        document.addEventListener("keypress", function(){
+            alert("Hello world");
+        });
+    </script> -->
+</body>
+</html>

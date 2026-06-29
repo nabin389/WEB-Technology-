@@ -1,0 +1,44 @@
+<!-- Write a HTML script to create a table with three rows and three columns.
+  The second row third column should contain a text “TU” with link set to www.tu.edu.np  . 
+  The hieght of second row should be set to 200px. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table with Link</title>
+
+    <style>
+        .second-row {
+            height: 200px;
+        }
+    </style>
+</head>
+<body>
+
+    <table border="1">
+       
+        <tr>
+            <td>Row 1, Col 1</td>
+            <td>Row 1, Col 2</td>
+            <td>Row 1, Col 3</td>
+        </tr>
+        
+        
+        <!-- <tr style="height: 200px;"> -->
+        <tr class="second-row">
+            <td>Row 2, Col 1</td>
+            <td>Row 2, Col 2</td>
+            <td><a href="https://www.tu.edu.np" target="_blank">TU</a></td>
+        </tr>
+        
+        
+        <tr>
+            <td>Row 3, Col 1</td>
+            <td>Row 3, Col 2</td>
+            <td>Row 3, Col 3</td>
+        </tr>
+    </table>
+
+</body>
+</html>

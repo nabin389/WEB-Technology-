@@ -1,0 +1,45 @@
+<!--How jQuery animate can be used to create custom animation? 
+Write syntax with sample script. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Custom Animation</title>
+    <!-- this is actual file stored in my device  -->
+    <script src="jquery-4.0.0.js"></script>
+     <!-- this below directly pasting from online also works -->
+    <!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> -->
+     <style>
+        #box{
+            width: 100px;
+            height: 100px;
+            background:red;
+            position: relative;
+        }
+     </style>
+</head>
+<body>
+    <button id="btn">Click Me</button>
+    <div id="box"></div>
+
+
+<script>
+        $(document).ready(function(){
+
+
+            $("#btn").click(function(){
+                $("#box").animate({
+                    left: "200px",
+                    opacity: "0.5",
+                    height: '150px',
+                    width: '150px'
+                },2000,function(){
+                    console.log("animation is working");
+                })
+            })
+        })
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,497 @@
+<!-- 2. Create an HTML signup form with fields Name, Email, Password, and Age, Validate the form using JavaScript.
+  Write functions for validating each of the elements. All of the fields should not be empty.
+   The Email address should be a valid email, the password should be of length at least 6 and should start with the alphabet and end with a digit.
+    The age should be between 8 and 60. -->
+<!-- hunderd percent correct  -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <form action="" name="myForm" onsubmit="return validateForm();">
+      <label for="name">Name: </label>
+
+      <input
+        type="text"
+        id="name"
+        name="name"
+        placeholder="enter your name"
+      /><br /><br />
+
+      <label for="email">Email: </label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="enter your email"
+      /><br /><br />
+
+      <label for="password">password: </label>
+      <input
+        type="text"
+        id="password"
+        name="password"
+        placeholder="enter your password"
+      /><br /><br />
+
+      <label for="age">age: </label>
+      <input
+        type="number"
+        id="age"
+        name="age"
+        placeholder="enter your password"
+      /><br /><br />
+
+      <input type="submit" value="submit" name="submit" />
+    </form>
+
+    <script>
+      function validateForm() {
+        // let name = document.forms['myForm']["name"].value;
+        // document.write(name);
+        // console.log(name);
+        // return false;
+        let name = document.getElementById("name").value.trim();
+        let email = document.getElementById("email").value.trim();
+        let password = document.getElementById("password").value.trim();
+        let age = document.getElementById("age").value;
+
+        if (!validateName(name)) return false;
+        if (!validateEmail(email)) return false;
+        if (!validatePassword(password)) return false;
+        if (!validateAge(age)) return false;
+        alert("Form submitted successfylly");
+        return true;
+      }
+
+      function validateName(name) {
+        if (name === "") {
+          alert("Name cannot be empty");
+          return false;
+        } else {
+          return true;
+        }
+      }
+
+      function validateEmail(email) {
+        let pattern = /^[A-Za-z0-9._%+-]+@[A-Za-z]+\.[A-Za-z]{2,}$/;
+        if (email == "") {
+          alert("Email cannot be empty");
+          return false;
+        } else if (!pattern.test(email)) {
+          alert("Invalid email format");
+          console.log("invalie");
+          return false;
+        } else {
+          return true;
+        }
+      }
+      function validatePassword(password) {
+        // /^\w{6,}/ also possible
+        // /^[A-Za-z0-9]{6,}$/
+        if (password == "") {
+          alert("Password cannot be empty");
+          return false;
+        }
+        if (password.length < 6) {
+          alert("password length should be atleast six character long");
+          return false;
+        }
+        return true;
+      }
+
+      function validateAge(age) {
+        if (age == "") {
+          alert("Age cannot be empty");
+          return false;
+        } else if (age >= 8 && age <= 60) {
+          return true;
+        } else {
+          alert("Age must be between 8 and 60");
+          return false;
+        }
+
+        // prefer this             // or this is also correct
+        //             if (age < 8 || age > 60) {
+        //             alert("Age must be between 8 and 60");
+        //               return false;
+        //                }
+        //               return true;
+      }
+    </script>
+  </body>
+</html>
+
+<!-- donot watch this below code  -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signup Form</title>
+  </head>
+  <body>
+    <h2>Signup Form</h2>
+    <form name="myForm" onsubmit="return validateForm();">
+      Name: <input type="text" name="name" /><br /><br />
+      Email: <input type="text" name="email" /><br /><br />
+      Passsword: <input type="password" name="password" /><br /><br />
+      Age: <input type="number" name="age" /><br /><br />
+
+      <input type="submit" value="Submit" />
+    </form>
+
+    <script>
+      function validateForm() {
+        let name = document.forms["myForm"]["name"].value;
+        let email = document.forms["myForm"]["email"].value;
+        let password = document.forms["myForm"]["password"].value;
+        let age = document.forms["myForm"]["age"].value;
+
+        if (!validateName(name)) return false;
+        if (!validateEmail(email)) return false;
+        if (!validatePassword(password)) return false;
+        if (!validateAge(age)) return false;
+
+        alert("Form submitted successfylly!");
+        // return true;
+        return false;
+
+        function validateName(name) {
+          if (name == "") {
+            alert("Name canno be empty");
+            return false;
+          }
+          return true;
+        }
+
+        function validateEmail(email) {
+          if (email == "") {
+            alert("Email cannot be empty!");
+            return false;
+          }
+          if (email.indexOf("@") == -1 || email.indexOf(".") == -1) {
+            alert("Invalid email format");
+            return false;
+          }
+          return true;
+        }
+      }
+
+      function validatePassword(password) {
+        if (password == "") {
+          alert("Password cannot be empty");
+          return false;
+        }
+        if (password.length < 6) {
+          alert("Password must be at least 6 characters");
+          return false;
+        }
+
+        let firstChar = password.charAt(0);
+        let lastChar = password.charAt(password.length - 1);
+
+        if (!isLetter(firstChar)) {
+          alert("Password must start with a letter");
+          return false;
+        }
+        if (!isDigit(lastChar)) {
+          alert("Password must end with a digit");
+          return false;
+        }
+        return true;
+      }
+
+      function validateAge(age) {
+        if (age == "") {
+          alert("Age cannot be empty");
+          return false;
+        }
+        if (age < 8 || age > 60) {
+          alert("Age must be between  8 and 60");
+          return false;
+        }
+        return true;
+      }
+
+      function isLetter(ch) {
+        return ((ch) => "A" && ch <= "Z") || (ch >= "a" && ch <= "z");
+      }
+
+      function isDigit(ch) {
+        return ch >= "0" && ch <= "9";
+      }
+
+      // console.log("hello world");
+      let a = 4;
+      if (isNaN(a)) {
+        console.log("bye world");
+      } else {
+        console.log("hello world");
+      }
+    </script>
+
+    <!-- validaton using regular expression 
+      <script>
+        function validateForm() {
+            let name = document.forms["myForm"]["name"].value;
+            let email = document.forms["myForm"]["email"].value;
+            let password = document.forms["myForm"]["password"].value;
+            let age = document.forms["myForm"]["age"].value;
+
+            // Call all validation functions
+            if (!validateName(name)) return false;
+            if (!validateEmail(email)) return false;
+            if (!validatePassword(password)) return false;
+            if (!validateAge(age)) return false;
+
+            alert("Form submitted successfully!");
+            return true;
+        }
+
+        // Name validation
+        function validateName(name) {
+            if (name == "") {
+                alert("Name cannot be empty");
+                return false;
+            }
+            return true;
+        }
+
+        // Email validation
+        function validateEmail(email) {
+            let pattern = /^[A-Za-z0-9._%+-]+@[A-Za-z]+\.[A-Za-z]{2,}$/;
+
+            if (email == "") {
+                alert("Email cannot be empty");
+                return false;
+            }
+            if (!pattern.test(email)) {
+                alert("Invalid email format");
+                return false;
+            }
+            return true;
+        }
+
+        // Password validation
+        function validatePassword(password) {
+            let pattern = /^[A-Za-z][A-Za-z0-9]{4,}[0-9]$/;
+
+            if (password == "") {
+                alert("Password cannot be empty");
+                return false;
+            }
+            if (!pattern.test(password)) {
+                alert("Password must be at least 6 characters, start with letter and end with digit");
+                return false;
+            }
+            return true;
+        }
+
+        // Age validation
+        function validateAge(age) {
+            if (age == "") {
+                alert("Age cannot be empty");
+                return false;
+            }
+            if (age < 8 || age > 60) {
+                alert("Age must be between 8 and 60");
+                return false;
+            }
+            return true;
+        }
+    </script> -->
+  </body>
+</html>
+
+this is rought
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student form</title>
+</head>
+<body>
+    <h2>Signup Form</h2>
+    <h2>important things charAt(), length, indexof(), lastIndexof()</h2>
+    <form action="" name="myForm" onsubmit="return validateForm()">
+        <label for="name">Name</label>
+       <input type="text" name="name" id="name"><br>
+
+       <label for="email">Email:</label>
+       <input type="text" id="email"><br>
+
+       <label for="password">Password:</label>br
+       <input type="text" id="password"><br>
+
+       <label for="age">Age:</label>
+       <input type="number" id="age"><br>
+
+       <input type="submit" value="SignUp">
+    </form>
+
+    <script>
+        function validateName(){
+            let name = document.getElementById("name").value.trim();
+            if(!name){
+                alert("Name cannot be empty!");
+                return false;
+            }
+            return true;
+        }
+
+        function validateEmail(){
+            let email = document.getElementById("email").value.trim();
+            if(!email){
+                alert("email cannot be empty!");
+                return false;
+            }
+            // not understand this 
+              // Check @ and . positions
+            let at = email.indexOf("@");
+            let dot = email.lastIndexOf(".");
+
+            if (at < 1 || dot < at + 2 || dot === email.length - 1) {
+                alert("Invalid Email format");
+                return false;
+            }
+
+            return true;
+
+        }
+
+        function validatePassword(){
+            let password = document.getElementById("password").value.trim();
+
+            if(!password){
+                alert("password cannot be empty!");
+                return false;
+            }
+            if(password.length <6){
+                alert("password length must be at least 6 character!");
+                return false;
+            }
+            // checking first letter is alphabet 
+            let firstChar = password.charAt(0);
+            if(!(firstChar >= 'A' && firstChar <= 'Z') && !(firstChar >= 'a' && firstChar <= 'z')){
+                alert("Password must start with a letter");
+                return false;
+            }
+            // check last character is digit  
+            let lastChar = password.charAt(password.length - 1);
+            if(!(lastChar >='0' && lastChar <= '9')){
+                alert("password must end with digits");
+                return false;
+            }
+            return true;
+
+        }
+
+        function validateAge(){
+            let age = document.getElementById("age").value.trim();
+            if(!age){
+                alert("Age cannot be empty");
+                return false;
+            }
+            
+            return true;
+
+
+        }
+        function validateForm(){
+            console.log("hello world");
+            if(!validateName()) return false;
+            if(!validateEmail()) return false;
+            if(!validatePassword()) return false;
+            if(!validateAge()) return false;
+
+
+            alert("Form submitted successfully!");
+            // return true;
+            // only for this time 
+            return false;
+        }
+    </script>
+</body>
+</html> -->
+
+<!-- 
+
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+ </head>
+ <body>
+    name, emeil, password, age validate using javascript 
+    <h2>Signup Form</h2>
+    <form action="" name="myForm" onsubmit="return validateForm()">
+        Name: <input type="text" name="name" placeholder="Enter name:"><br>
+        Email: <input type="text" name="email"><br>
+        Password: <input type="text" name="password"><br>
+        Age: <input type="number" name="age"><br>
+        <input type="submit" value="Signup"><br>
+    </form>
+    <script>
+        function validateForm(){
+        let name = document.forms.myForm.name.value;
+        let email = document.forms.myForm.email.value;
+        let password = document.forms.myForm.password.value;
+        let age = document.forms.myForm.age.value;
+
+        if(name == ""){
+            alert("feild should not be empty!");
+            return false;
+        }
+        
+        if(email == ""){
+            alert("feild should not be empty!");
+            return false;
+        }
+        let pattern = /^[A-Za-zA-Za-z0-9]{4,}[0-9]+$/;
+
+        if( password== ""){
+            alert("feild should not be empty!");
+            return false;
+        }
+        else if(!pattern.test(password)){
+            alert("password has not match criteria!");
+            return false;
+        }
+            let emailPattern = /^[a-zA-Z0-9]+@[a-zA-Z]+\.[a-zA-Z]{2,}$/;
+            if(!emailPattern.test(email)){
+                alert("not a valid email!");
+                return false;
+            }
+
+            if(age >=8 && age<60){
+                alert("age is correct");
+            }else{
+                alert("age is not valid!");
+                return false;
+            }
+
+        
+        if(age == ""){
+            alert("feild should not be empty!");
+            return false;
+        }
+        return false;
+        }
+
+                // let pattern = /^[A-Za-z0-9]+[0-9]$/;
+                // let pattern = /^[A-Za-zA-Za-z0-9]{4,}[0-9]+$/; password
+                // let pattern = /^[a-zA-Z0-9]+@[a-zA-Z]+.[a-zA-Z]{2,}$/;
+                let pattern = /^[a-zA-Z0-9]+@[a-zA-Z]+\.[a-zA-Z]{2,}$/;
+
+                let test = "subedinabin345@gmail.comhello";
+                console.log(pattern.test(test));
+    </script>
+ </body>
+ </html> -->

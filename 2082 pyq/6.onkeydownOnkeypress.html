@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>hello world</h2>
+    <input type="text" onkeydown="keyDown()" onkeypress="keyPress()">
+    <p id="msg"></p>
+
+    <script>
+        function keyDown(){
+            document.getElementById("msg").innerHTML = "key Down Event Occured";
+        }
+
+        function keyPress(){
+            document.getElementById("msg").innerHTML = "key Press Event Occured";
+        }
+    </script>
+</body>
+</html>

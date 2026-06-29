@@ -1,0 +1,84 @@
+<!-- 12. How web pages can be made responsive using media queries ? 
+ Illustrate with an example. -->
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Query</title>
+    <style>
+        @media only screen and (max-width: 422px){
+            body{
+                background-color: red;
+            }
+        }
+
+         
+
+        .box{
+            width: 70px;
+            height: 50px;
+            border: 2px solid red;
+            padding: 40px;
+            color: white;
+            background-color: steelblue;
+        }
+ @media only screen and (max-width: 22px){
+            .box{
+                background-color: yellow;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h2>Media Query</h2>
+    <div class="box">
+        media query example
+    </div>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Query Example</title>
+    <style>
+        body{
+            background-color: lightblue;
+            text-align: center;
+            font-size: 20px;
+        }
+
+        /* for tablets  */
+        @media (max-width: 760px){ 
+            body{
+                background-color: lightgreen;
+                font-size: 18px;
+            }
+        }
+
+        /* for mobile phone  */
+        /* @media (max-width: 480px){
+            body{
+                background-color: lightcoral;
+            }
+        } */
+         /* OR  */
+         @media only screen and (max-width: 480px){
+            body{
+                background-color: lightcoral;
+            }
+         }
+    </style>
+</head>
+<body>
+    <h1>Responsive web page</h1>
+    <p>This page changes style based on screen size.</p>
+
+    <!-- this format for every media type :         @media (max-width: 760px){  -->
+     <!-- this format for specific media type which mentioned:   @media only screen and (max-width: 480px){  -->
+
+     <!-- syntax: /* @media not|only mediatype and (expressions)
+        CSS-Code; */ -->
+

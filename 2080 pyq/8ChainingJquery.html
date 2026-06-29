@@ -1,0 +1,29 @@
+<!-- What is chaining in jQuery? 
+ Write a script to illustrate concept of chaining using slideUp and slideDown method. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chaining in jQuery</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div id="box">Hello, slide up and down</div>
+    <button id="btn">Clik me</button>
+    <script>
+        $(document).ready(function(){
+            $("#btn").click(function(){
+                $("#box").slideUp(1000).slideDown(1000);
+                // $("#box").toggle();
+            })
+            // $(".box").slideUp(1000).slideDown(1000);
+            // $(".box").click(function(){
+            //     $(".box").slideUp(1000).slideDown(1000);
+            //     // console.log("button has clicked");
+            // })
+        });
+    </script>
+    
+</body>
+</html>

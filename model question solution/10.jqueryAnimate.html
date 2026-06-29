@@ -1,0 +1,100 @@
+<!-- 10 What is jQuery animate? Explain with an example  -->
+ 
+<!-- Part	Meaning
+selector	Element to animate
+properties	CSS properties to change
+speed	Time of animation
+callback	Function executed after animation ends -->
+<pre>
+Important jQuery animate() Properties
+Property	Work
+left	Move right/left
+top	Move up/down
+width	Change width
+height	Change height
+opacity	Change transparency
+marginLeft	Add left margin
+marginTop	Add top margin
+paddingLeft	Add left padding
+paddingTop	Add top padding
+fontSize	Change text size
+Most Commonly Used
+
+These are the main exam properties:
+note is make position relative or absolute otherwise left and top doesnot works 
+left
+top
+width
+height
+opacity
+</pre>
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jquery animate</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    
+</head>
+<body>
+    <h2>Jquery animate property</h2>
+    <button id="btn">Animate</button>
+    <div id="box">Hello world</div>
+
+    <script>
+        $(document).ready(function(){
+            $('#btn').click(function(){
+                $('#box').animate({
+                    left:"200px",
+                    top:"100px",
+                    // color:"red" color doesnot support
+                }, 200);
+            })
+        })
+    </script>
+</body>
+</html> -->
+
+<!-- the correct answer is below this here  dont use above answer  -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jquery animate</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        #box{
+            width: 150px;
+            height: 100px;
+            background: lightblue;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <h2>Jquery animate property</h2>
+    <button id="btn">Animate</button>
+    <div id="box">Hello world</div>
+
+    <script>
+        $(document).ready(function(){
+            $('#btn').click(function(){
+
+                $('#box').animate({
+                    left: "200px",
+                    // right: "200px",
+                    top: "100px",
+                    width: "250px",
+                    height: "150px",
+                    opacity: "0.5"
+                }, 1000);
+
+            });
+        });
+    </script>
+
+</body>
+</html>

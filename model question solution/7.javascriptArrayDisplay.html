@@ -1,0 +1,23 @@
+<!--7.  Write a client side script to display the 
+ array  [ “Cherry”, “Mango”, “Watermelon”, “Strawberry”]
+ in the body of HTML. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Displaying Data in a body</title>
+</head>
+<body>
+    <p id="htmlBody">Here output will display</p>
+    <script>
+        var arr = ["Cherry", "Mango", "Watermelon", "Strawberry"];
+        var p = document.getElementById("htmlBody");
+        // p.innerHTML = arr;
+        p.innerHTML = arr.join(", ");
+        //  this is slight better
+
+    </script>
+    
+</body>
+</html>

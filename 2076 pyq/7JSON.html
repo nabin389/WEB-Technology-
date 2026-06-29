@@ -1,0 +1,31 @@
+<!-- 7.What is the use of JSON? How can you parse a JSON, illustrate with an example. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON</title>
+</head>
+<body>
+    <h2>JSON.stringify(var) means obj to json</h2>
+    <h2>JSON.parse(var) means json to object</h2>
+    <p id="display"></p>
+    <script>
+        let text = `{
+        "Name":"Nabin Subedi",
+        "Age":25
+        }`;
+        let obj = JSON.parse(text);
+        console.log(obj.Name);
+        document.getElementById("display").innerHTML =
+        "Name:" + obj.Name + "<br>"+"Age: "+ obj.Age;
+        // `Name: ${obj.Name}`
+        // let object = JSON.stringify(obj);
+        // console.log(obj);
+
+
+    </script>
+
+    
+</body>
+</html>
